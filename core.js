@@ -7,7 +7,8 @@ const store={
   set(k,v){try{localStorage.setItem('hub:'+k,JSON.stringify(v))}catch(e){}}
 };
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-const me=()=>{let n=store.get('me','');if(!n){n=(prompt('What should your neighbours call you?')||'').trim().slice(0,30);if(n)store.set('me',n)}return n||null};
+const me=()=>{const i=document.getElementById('who');const n=(i?i.value:store.get('me','')).trim().slice(0,30);
+  if(!n){toast('Type your name in the box at the top first');if(i)i.focus();return null}store.set('me',n);return n};
 let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3500)};
 
 const sections=[];
@@ -51,6 +52,7 @@ function route(){
 }
 addEventListener('DOMContentLoaded',()=>{
   document.getElementById('nav').innerHTML=sections.map(s=>`<a href="#${s.id}" data-id="${s.id}" style="--c:${s.color}">${s.icon} ${esc(s.title)}</a>`).join('');
+  const w=document.getElementById('who');w.value=store.get('me','');w.oninput=()=>store.set('me',w.value.trim().slice(0,30));
   addEventListener('hashchange',route);route();
 });
 window.Hub={esc,store,ago,me,toast,register,board,sections};
