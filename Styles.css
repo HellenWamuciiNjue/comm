@@ -7,6 +7,7 @@ h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Georgia,serif;line-height:1.1;
 .band{height:10px;background:repeating-linear-gradient(90deg,#d9467a 0 28px,#f2b632 28px 56px,#2f8f5b 56px 84px,#1b2340 84px 112px)}
 header{display:flex;gap:16px;align-items:center;padding:12px 16px;flex-wrap:wrap}
 .brand{font-size:26px;font-weight:800;color:var(--ink);text-decoration:none}
+#who{width:140px;border-radius:99px}
 nav{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:4px}
 nav a{white-space:nowrap;padding:7px 13px;border-radius:99px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
 nav a.on{background:var(--c);border-color:var(--c);color:#fff}
